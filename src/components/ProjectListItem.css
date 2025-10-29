@@ -1,0 +1,85 @@
+/* src/components/ProjectListItem.css */
+
+.project-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid var(--border-color);
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    cursor: pointer;
+    background: var(--surface-color);
+    backdrop-filter: saturate(110%);
+}
+
+.project-item:hover {
+    background-color: var(--surface-color);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px var(--shadow-hover-color);
+    border-color: var(--primary-text-color);
+}
+
+.project-item-year {
+    font-size: 0.9rem;
+    color: var(--secondary-text-color);
+    font-weight: 600;
+}
+
+.project-item-content {
+    flex-grow: 1; /* Konten akan mengambil sisa ruang */
+}
+
+.project-item-title {
+    font-size: 1.05rem;
+    margin: 0 0 10px 0;
+    color: var(--primary-text-color);
+    transition: color 0.3s ease;
+}
+
+.project-item:hover .project-item-title { color: var(--primary-text-color); }
+
+.project-item-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag { background-color: var(--bg-color); color: var(--secondary-text-color); padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; border: 1px solid var(--border-color); }
+
+/* Style untuk ikon panah */
+.project-item-arrow {
+    color: var(--secondary-text-color);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.project-item:hover .project-item-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Responsif untuk mobile */
+@media (max-width: 768px) {
+    .project-item:hover {
+        transform: none; /* Hilangkan efek geser di mobile */
+    }
+    .project-item-content {
+        order: 2; /* Taruh konten di bawah tahun */
+        width: 100%;
+        padding-top: 10px;
+    }
+    .project-item {
+        flex-wrap: wrap;
+        gap: 0;
+        justify-content: space-between;
+    }
+    .project-item-year {
+        order: 1;
+    }
+    .project-item-arrow {
+        order: 1;
+        opacity: 0.5; /* Buat panah sedikit terlihat di mobile */
+        transform: none;
+    }
+}

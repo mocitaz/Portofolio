@@ -1,0 +1,161 @@
+/* src/index.css */
+
+/* --- 1. Modern Reset & Aturan Dasar --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: auto; /* Lenis handles smooth scroll */
+}
+
+/* --- 2. Variabel Warna (Light & Dark Mode) yang Ditingkatkan --- */
+:root {
+    --left-col-width: 380px;
+    --left-col-padding: 28px;
+    /* Palet dasar hitam/putih */
+    --bg-color: #ffffff;
+    --surface-color: #ffffff;
+    --primary-text-color: #0a0a0a;
+    --secondary-text-color: #6b7280; /* abu-abu netral */
+    --border-color: #e5e7eb; /* abu-abu terang */
+    --accent-color: #0a0a0a; /* hitam sebagai aksen */
+    --shadow-color: rgba(0, 0, 0, 0.05);
+    --shadow-hover-color: rgba(0, 0, 0, 0.12);
+    --glow-color: rgba(0, 0, 0, 0.25); /* glow netral */
+}
+
+[data-theme='dark'] {
+    --bg-color: #0a0a0a;
+    --surface-color: #0f0f0f;
+    --primary-text-color: #f5f5f5;
+    --secondary-text-color: #a3a3a3; /* sedikit lebih terang untuk kontras */
+    --border-color: #262626; /* sedikit lebih terang untuk visibilitas */
+    --accent-color: #ffffff;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    --shadow-hover-color: rgba(0, 0, 0, 0.55);
+    --glow-color: rgba(255, 255, 255, 0.22);
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+    background: var(--bg-color);
+    color: var(--primary-text-color);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+    outline: 3px solid var(--primary-text-color);
+    outline-offset: 2px;
+}
+
+/* --- 3. Latar Belakang Animasi Berlapis --- */
+body::before, body::after {
+    content: '';
+    position: fixed;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    transition: background-color 0.3s ease, opacity 0.3s ease;
+    opacity: 0.6;
+}
+
+/* Subtle noise overlay for depth */
+.mesh-bg { position: absolute; inset: 0; pointer-events: none; background:
+  radial-gradient(1200px 600px at 10% -10%, rgba(0,0,0,0.03), transparent 60%),
+  radial-gradient(900px 500px at 110% -10%, rgba(0,0,0,0.02), transparent 60%),
+  radial-gradient(900px 600px at 50% 120%, rgba(0,0,0,0.02), transparent 60%);
+  opacity: 0.6; mix-blend-mode: normal; z-index: 0; }
+@media (prefers-color-scheme: dark) {
+  .mesh-bg { background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(255,255,255,0.04), transparent 60%),
+    radial-gradient(900px 500px at 110% -10%, rgba(255,255,255,0.03), transparent 60%),
+    radial-gradient(900px 600px at 50% 120%, rgba(255,255,255,0.03), transparent 60%);
+  }
+}
+
+body::before {
+    background: rgba(0, 0, 0, 0.05);
+    top: -180px;
+    left: -180px;
+    animation: moveShape1 18s infinite alternate ease-in-out;
+}
+
+body::after {
+    background: rgba(0, 0, 0, 0.03);
+    bottom: -180px;
+    right: -180px;
+    animation: moveShape2 22s infinite alternate ease-in-out;
+}
+
+[data-theme='dark'] body::before {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme='dark'] body::after {
+    background: rgba(255, 255, 255, 0.035);
+}
+
+@keyframes moveShape1 {
+    to { transform: translate(100px, 100px); }
+}
+
+@keyframes moveShape2 {
+    to { transform: translate(-100px, -100px) rotate(90deg); }
+}
+
+
+/* --- 4. Skala Tipografi yang Harmonis --- */
+h1, h2, h3 {
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--primary-text-color);
+}
+
+h1 { font-size: 3.2rem; }
+h2 { font-size: clamp(1.8rem, 2.5vw, 2.2rem); text-align: center; margin-bottom: 36px; letter-spacing: -0.5px; }
+h3 { font-size: clamp(1.1rem, 1.8vw, 1.3rem); }
+a { text-decoration: none; color: var(--accent-color); transition: color 0.3s ease; }
+a:hover { color: var(--glow-color); } /* Efek hover glow pada link */
+
+/* --- 5. Spasi Global yang Konsisten --- */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+@media (max-width: 1200px) { .container { max-width: 1000px; } }
+@media (max-width: 1024px) { .container { max-width: 900px; } }
+@media (max-width: 900px) { .container { max-width: 100%; } }
+
+section {
+    padding: 80px 0;
+    overflow: visible;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.section-progress {
+    position: absolute; left: 0; right: 0; top: 0; height: 2px;
+    transform-origin: left center;
+    background: linear-gradient(90deg, var(--primary-text-color), transparent);
+    opacity: 0.4;
+}
+.section-flash { animation: sectionFlash 0.22s ease; }
+@keyframes sectionFlash { from { opacity: 0.6; filter: blur(1px); } to { opacity: 1; filter: blur(0); } }
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 6. Custom Scrollbar --- */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--surface-color); }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--secondary-text-color); }

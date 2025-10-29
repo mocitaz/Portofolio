@@ -1,0 +1,44 @@
+/* src/components/ThemeToggle.css */
+.theme-toggle-btn {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary-text-color);
+    transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    position: relative;
+}
+
+.theme-toggle-btn:hover {
+    color: var(--primary-text-color);
+    background-color: var(--bg-color);
+    transform: scale(1.05) rotate(10deg);
+}
+.theme-toggle-btn::after {
+    content: 'Auto';
+    position: absolute;
+    top: -8px;
+    right: -6px;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    color: var(--secondary-text-color);
+    font-size: 0.6rem;
+    border-radius: 6px;
+    padding: 2px 4px;
+    transform: scale(0);
+    transform-origin: top right;
+    transition: transform 0.2s ease;
+}
+.theme-toggle-btn:hover::after { transform: scale(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle-btn, .theme-toggle-btn:hover {
+    transition: none;
+    transform: none;
+  }
+}

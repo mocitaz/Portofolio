@@ -1,0 +1,18 @@
+.cube-wrap { width: 260px; height: 260px; margin: 0 auto; perspective: 1000px; position: relative; transform: translateY(var(--py, 0px)) rotate(var(--pr, 0deg)); transition: transform 0.15s ease; }
+.cube { width: 160px; height: 160px; position: absolute; top: 50%; left: 50%; transform-style: preserve-3d; transform: translate(-50%, -50%) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); animation: cube-spin 14s linear infinite; }
+.face { position: absolute; width: 160px; height: 160px; border: 1px solid var(--border-color); background: linear-gradient(135deg, var(--surface-color), var(--bg-color)); box-shadow: 0 10px 30px var(--shadow-color); }
+.face-front { transform: translateZ(80px); }
+.face-back { transform: rotateY(180deg) translateZ(80px); }
+.face-right { transform: rotateY(90deg) translateZ(80px); }
+.face-left { transform: rotateY(-90deg) translateZ(80px); }
+.face-top { transform: rotateX(90deg) translateZ(80px); }
+.face-bottom { transform: rotateX(-90deg) translateZ(80px); }
+.cube-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(400px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.08), transparent 45%); border-radius: 16px; transition: background 0.12s linear; }
+@keyframes cube-spin { from { transform: translate(-50%, -50%) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) rotateZ(0deg);} to { transform: translate(-50%, -50%) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) rotateZ(360deg);} }
+
+/* Hex variant */
+.hex { position: absolute; inset: 0; display: grid; place-items: center; animation: hex-spin 18s linear infinite; }
+.hex-seg { position: absolute; width: 180px; height: 180px; border-radius: 16px; border: 1px dashed var(--border-color); transform: rotate(var(--deg)) translateY(-10px); }
+.hex-seg span { position: absolute; width: 10px; height: 10px; background: var(--primary-text-color); border-radius: 50%; top: 0; left: 50%; transform: translate(-50%, -50%); }
+@keyframes hex-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+

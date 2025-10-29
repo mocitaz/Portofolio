@@ -1,0 +1,15 @@
+.skeleton {
+  background: linear-gradient(90deg, rgba(0,0,0,0.05), rgba(0,0,0,0.08), rgba(0,0,0,0.05));
+  animation: shimmer 1.3s infinite linear;
+}
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: 200px 0; }
+}
+.project-skel {
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  border-radius: 14px;
+  padding: 18px;
+}
+

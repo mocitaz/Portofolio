@@ -1,0 +1,9 @@
+.orbit { position: relative; width: 260px; height: 260px; margin: 0 auto; }
+.orbit-center { position: absolute; inset: calc(50% - 6px); width: 12px; height: 12px; background: var(--primary-text-color); border-radius: 50%; }
+.orbit-ring { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed var(--border-color); display: grid; place-items: center; }
+.orbit-ring span { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--primary-text-color); }
+.ring-a { animation: orb 10s linear infinite; }
+.ring-b { animation: orb 14s linear infinite reverse; transform: scale(1.2); }
+.ring-c { animation: orb 18s linear infinite; transform: scale(1.4); }
+@keyframes orb { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+

@@ -1,0 +1,79 @@
+/* src/sections/Contact.css */
+
+.contact-section {
+    padding: 40px 0;
+}
+
+.contact-box {
+    background: var(--surface-color); 
+    color: var(--primary-text-color);
+    padding: 50px 40px;
+    border-radius: 16px;
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 30px var(--shadow-color);
+    transition: all 0.3s ease;
+}
+
+.contact-box:hover {
+    box-shadow: 0 12px 40px var(--shadow-hover-color);
+    transform: translateY(-5px);
+}
+
+.contact-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: inherit; 
+}
+
+.contact-subtitle {
+    max-width: 550px;
+    margin: 0 auto 35px auto;
+    color: var(--secondary-text-color);
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--primary-text-color); /* Warna dasar tombol */
+    color: var(--bg-color);
+    border: 2px solid transparent;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    
+    /* --- EFEK PULSE DITAMBAHKAN DI SINI --- */
+    animation: pulse-glow 2.5s infinite ease-in-out;
+    box-shadow: 0 0 10px transparent;
+    /* ------------------------------------- */
+}
+
+.contact-link:hover {
+    background-color: var(--accent-color);
+    color: var(--bg-color);
+    transform: translateY(-3px) scale(1.05);
+    animation: none; /* Hentikan animasi pulse saat di-hover */
+}
+
+/* --- KEYFRAMES UNTUK ANIMASI PULSE --- */
+@keyframes pulse-glow {
+    0% {
+        box-shadow: 0 0 5px transparent;
+    }
+    50% {
+        /* Warna denyut disesuaikan dengan glow-color */
+        box-shadow: 0 0 18px var(--glow-color);
+    }
+    100% {
+        box-shadow: 0 0 5px transparent;
+    }
+}

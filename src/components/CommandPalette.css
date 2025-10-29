@@ -1,0 +1,9 @@
+.cmd-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: grid; place-items: center; z-index: 3000; }
+.cmd-panel { width: min(680px, 92vw); background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 12px; box-shadow: 0 18px 50px var(--shadow-hover-color); overflow: hidden; }
+.cmd-input { width: 100%; padding: 16px 14px; border: 0; border-bottom: 1px solid var(--border-color); background: transparent; color: var(--primary-text-color); font-size: 1rem; outline: none; }
+.cmd-list { max-height: 50vh; overflow: auto; }
+.cmd-item { display: block; width: 100%; text-align: left; padding: 12px 14px; background: transparent; border: 0; border-bottom: 1px solid var(--border-color); color: var(--primary-text-color); cursor: pointer; }
+.cmd-item:hover { background: var(--bg-color); }
+.cmd-empty { padding: 18px; color: var(--secondary-text-color); text-align: center; }
+.cmd-hint { padding: 10px 12px; font-size: 0.85rem; color: var(--secondary-text-color); text-align: right; }
+

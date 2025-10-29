@@ -1,0 +1,7 @@
+.lazy-wrapper { position: relative; overflow: hidden; }
+.lazy-wrapper.rounded { border-radius: 12px; }
+.lazy-skeleton { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.06), rgba(0,0,0,0.1), rgba(0,0,0,0.06)); animation: shimmer 1.2s infinite linear; }
+@keyframes shimmer { 0% { background-position: -200px 0; } 100% { background-position: 200px 0; } }
+.lazy-img { width: 100%; height: 100%; object-fit: cover; filter: blur(12px); transform: scale(1.02); transition: filter 0.5s ease, transform 0.5s ease; display: block; }
+.lazy-img.is-loaded { filter: blur(0); transform: none; }
+

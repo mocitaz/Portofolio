@@ -1,0 +1,89 @@
+/* src/sections/Skills.css */
+
+.skills-category {
+    margin-bottom: 25px; /* Lebih kecil dari 40px/30px */
+}
+
+.skills-category:last-child {
+    margin-bottom: 0;
+}
+
+.skills-category h3 {
+    text-align: left;
+    font-size: 1.1rem; /* Sedikit lebih kecil */
+    margin-bottom: 10px; /* Lebih kecil */
+    padding-bottom: 8px; /* Lebih kecil */
+    border-bottom: 1px solid var(--border-color);
+    color: var(--secondary-text-color);
+    font-weight: 600;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); /* Minmax lebih kecil lagi */
+    gap: 10px; /* Jarak antar item lebih kecil */
+}
+
+.skill-item {
+    background-color: var(--surface-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    transition: transform 0.25s ease, box-shadow 0.3s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+}
+
+.skill-item-content {
+    padding: 12px 8px; /* Padding vertikal & horizontal lebih kecil */
+    position: relative;
+    z-index: 2;
+    background: transparent;
+}
+
+.skill-item::before {
+    content: '';
+    position: absolute;
+    top: var(--mouse-y, -100px);
+    left: var(--mouse-x, -100px);
+    width: 120px; /* Ukuran efek hover dikurangi */
+    height: 120px; /* Ukuran efek hover dikurangi */
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 1;
+}
+
+[data-theme='dark'] .skill-item::before {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+.skill-item:hover {
+    transform: translateY(-3px); /* Efek hover sedikit lebih kecil */
+    box-shadow: 0 3px 15px var(--shadow-hover-color); /* Bayangan hover lebih kecil */
+}
+
+.skill-item:hover::before {
+    opacity: 1;
+}
+
+.skill-item .svg-inline--fa {
+    font-size: 1.8rem; /* Ukuran ikon lebih kecil */
+    color: var(--primary-text-color);
+    margin-bottom: 8px; /* Margin bawah ikon lebih kecil */
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.skill-item:hover .svg-inline--fa {
+    transform: scale(1.08); /* Skala hover ikon sedikit dikurangi */
+    color: #FFD700;
+}
+
+.skill-item p {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.8rem; /* Ukuran teks lebih kecil */
+}
